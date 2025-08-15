@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Flower Shop</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 15px;
+            background-color: purple;
+            color: white;
+            margin: 0 0 20px 0;
+            border-radius: 10px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Dark mode styles */
+        body.dark-mode {
+            background-color: #222;
+            color: #f1f1f1;
+        }
+
+        body.dark-mode h1 {
+            background-color: #4b0082;
+            color: #fff;
+        }
+
+        /* Search bar */
+        #searchBar {
+            display: block;
+            margin: 0 auto 20px auto;
+            padding: 10px;
+            width: 50%;
+            font-size: 18px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        body.dark-mode #searchBar {
+            background-color: #444;
+            color: #f1f1f1;
+            border: 1px solid #888;
+        }
+
+        /* 3 flowers per row */
+        .flower-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .flower-card {
+            display: block;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 15px;
+            transition: transform 0.2s, background-color 0.3s, color 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        body.dark-mode .flower-card {
+            background-color: #333;
+            color: #f1f1f1;
+        }
+
+        .flower-card:hover {
+            transform: scale(1.05);
+        }
+
+        .flower-card img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .flower-name {
+            font-size: 22px;
+            margin: 10px 0;
+        }
+
+        #toggleButton {
+            display: block;
+            margin: 0 auto 20px auto;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: purple;
+            color: white;
+        }
+
+        #toggleButton:hover {
+            background-color: darkmagenta;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Flower Shop</h1>
+
+    <!-- Dark/Light mode toggle -->
+    <button id="toggleButton">Dark Mode</button>
+
+    <!-- Search bar -->
+    <input type="text" id="searchBar" placeholder="Search for a flower...">
+
+    <div class="flower-grid" id="flowerGrid">
+        <a href="rose.html" class="flower-card">
+            <img src="images/530665.jpg" alt="Rose">
+            <div class="flower-name">Rose</div>
+        </a>
+
+        <a href="tulip.html" class="flower-card">
+            <img src="images/644cdb7cc2c6cc0509135a9e-sojiruspa-dark-pink-tulips-artificial.jpg" alt="Tulip">
+            <div class="flower-name">Tulip</div>
+        </a>
+
+        <a href="Sunflower.html" class="flower-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Sunflower_sky_backdrop.jpg" alt="Sunflower">
+            <div class="flower-name">Sunflower</div>
+        </a>
+
+        <a href="lily.html" class="flower-card">
+            <img src="images/lily.jpg" alt="Lily">
+            <div class="flower-name">Lily</div>
+        </a>
+
+        <a href="daisy.html" class="flower-card">
+            <img src="images/Shasta-daisies.webp" alt="Daisy">
+            <div class="flower-name">Daisy</div>
+        </a>
+
+        <a href="orchid.html" class="flower-card">
+            <img src="images/istockphoto-496540344-612x612.jpg" alt="Orchid">
+            <div class="flower-name">Orchid</div>
+        </a>
+
+        <a href="peony.html" class="flower-card">
+            <img src="images/paeonia-cytherea-peony-780x520.webp" alt="Peony">
+            <div class="flower-name">Peony</div>
+        </a>
+
+        <a href="marigold.html" class="flower-card">
+            <img src="images/Marigold_Sparky.webp" alt="Marigold">
+            <div class="flower-name">Marigold</div>
+        </a>
+
+        <a href="carnation.html" class="flower-card">
+            <img src="images/Pink_86120c73-65b8-4fb7-9517-cbe1f43e0f47.webp" alt="Carnation">
+            <div class="flower-name">Carnation</div>
+        </a>
+
+        <a href="pansy.html" class="flower-card">
+            <img src="images/Pansy-Blue-Seeds.jpg" alt="Pansy">
+            <div class="flower-name">Pansy</div>
+        </a>
+
+        <a href="Cherry blossom.html" class="flower-card">
+            <img src="images/UK_plant-finder-trees-flowering-cherries_header.jpg" alt="Cherry Blossom">
+            <div class="flower-name">Cherry Blossom</div>
+        </a>
+
+        <a href="lavender.html" class="flower-card">
+            <img src="images/lavandula-munstead-english-lavender-plant-547x536.jpg" alt="Lavender">
+            <div class="flower-name">Lavender</div>
+        </a>
+        <a href="magnolia.html" class="flower-card">
+            <img src="images/magnolia-flower-close-up-getty-0123.jpg" alt="Magnolia">
+            <div class="flower-name">Magnolia</div>
+        </a>
+
+        <a href="jasmin.html" class="flower-card">
+            <img src="images/shutterstock_1162644175.jpg" alt="Jasmine">
+            <div class="flower-name">Jasmine</div>
+        </a>
+
+        <a href="camelia.html" class="flower-card">
+            <img src="images/jg2xv_512.webp" alt="Camellia">
+            <div class="flower-name">Camellia</div>
+        </a>
+
+        <a href="hydrangea.html" class="flower-card">
+            <img src="images/s-l1200.jpg" alt="Hydrangea">
+            <div class="flower-name">Hydrangea</div>
+        </a>
+
+        <a href="gardenia.html" class="flower-card">
+            <img src="images/Veitchii-Gardenia-1.webp" alt="Gardenia">
+            <div class="flower-name">Gardenia</div>
+        </a>
+
+        <a href="bluebell.html" class="flower-card">
+            <img src="images/92161b4549636065d8cec8efea5d9c98.jpg" alt="Bluebell">
+            <div class="flower-name">Bluebell</div>
+        </a>
+
+        <a href="hibiscus.html" class="flower-card">
+            <img src="images/chinese-hibiscus-hibiscus-rosa-sinensis-has-four.jpeg" alt="Hibiscus">
+            <div class="flower-name">Hibiscus</div>
+        </a>
+
+        <a href="dahlia.html" class="flower-card">
+            <img src="images/dahlia-venti-red-and-white.jpg" alt="Dahlia">
+            <div class="flower-name">Dahlia</div>
+        </a>
+
+        <a href="Poppy.html" class="flower-card">
+            <img src="images/Poppy_red1a.webp" alt="Dahlia">
+            <div class="flower-name">Poppy</div>
+        </a>
+
+
+    </div>
+
+    <script>
+        const searchBar = document.getElementById('searchBar');
+        const flowers = document.querySelectorAll('.flower-card');
+        const toggleButton = document.getElementById('toggleButton');
+
+        // Search function
+        searchBar.addEventListener('input', function () {
+            const query = searchBar.value.toLowerCase();
+            let anyVisible = false;
+            flowers.forEach(flower => {
+                const name = flower.querySelector('.flower-name').textContent.toLowerCase();
+                if (name.includes(query)) {
+                    flower.style.display = 'block';
+                    anyVisible = true;
+                } else {
+                    flower.style.display = 'none';
+                }
+            });
+        });
+
+        // Dark/Light mode toggle
+        toggleButton.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                toggleButton.textContent = "Light Mode";
+            } else {
+                toggleButton.textContent = "Dark Mode";
+            }
+        });
+    </script>
+</body>
+
+</html>
