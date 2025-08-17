@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🛒 My Cart - Flower Shop</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #fff0f5;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+  }
+  h1 {
+    color: darkred;
+  }
+  .cart-item {
+    background:white;
+    border-radius:10px;
+    padding:15px;
+    margin:10px auto;
+    width:90%;
+    max-width:500px;
+    box-shadow:2px 2px 6px rgba(0,0,0,0.1);
+    text-align:left;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .cart-item img {
+    width:80px;
+    border-radius:10px;
+  }
+  .item-info {
+    flex:1;
+    margin-left:10px;
+  }
+  .item-info h2 {
+    margin:5px 0;
+    color:purple;
+  }
+  .item-info .price {
+    color: darkgreen;
+  }
+  .quantity-controls button {
+    padding:5px 10px;
+    margin:2px;
+    font-size:14px;
+    cursor:pointer;
+    border:none;
+    border-radius:5px;
+  }
+  .remove-btn {
+    background:red;
+    color:white;
+  }
+  .remove-btn:hover {background:darkred;}
+  .send-btn {
+    margin-top:20px;
+    padding:10px 20px;
+    background:green;
+    color:white;
+    font-size:16px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+  }
+  .send-btn:hover {background:darkgreen;}
+  a {
+    display:inline-block;
+    margin:20px;
+    text-decoration:none;
+    color:blue;
+  }
+</style>
+</head>
+<body>
+<h1>🛒 My Cart</h1>
+<div id="cartContainer"></div>
+<div id="totalPrice" style="font-size:20px; margin-top:20px;"></div>
+<button class="send-btn" onclick="sendCart()">Send Order</button>
+<br>
+<a href="index.html">← Back to Shop</a>
+
+<script>
+function loadCart(){
+  const container = document.getElementById("cartContainer");
+  container.innerHTML="";
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  if(cart.length===0){
+    container.innerHTML="<p>Your cart is empty 🌸</p>";
+    document.getElementById("totalPrice").innerText="";
+    return;
+  }
+  let total = 0;
+  cart.forEach((item,index)=>{
+    total += parseInt(item.price)*item.qty;
+    const div = document.createElement("div");
+    div.className="cart-item";
+    div.innerHTML=`
+      <img src="${item.img}" alt="${item.name}">
+      <div class="item-info">
+        <h2>${item.name}</h2>
+        <div class="price">${item.price} x ${item.qty}</div>
+      </div>
+      <div class="quantity-controls">
+        <button onclick="changeQty(${index},-1)">-</button>
+        <button onclick="changeQty(${index},1)">+</button>
+        <button class="remove-btn" onclick="removeItem(${index})">🗑️</button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+  document.getElementById("totalPrice").innerText = "Total: " + total + " DH";
+}
+
+function changeQty(index,delta){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart[index].qty += delta;
+  if(cart[index].qty<1) cart[index].qty=1;
+  localStorage.setItem("cart",JSON.stringify(cart));
+  loadCart();
+}
+
+function removeItem(index){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.splice(index,1);
+  localStorage.setItem("cart",JSON.stringify(cart));
+  loadCart();
+}
+
+function sendCart(){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  if(cart.length===0){
+    alert("Your cart is empty!");
+    return;
+  }
+  alert("Order sent! 🌸");
+  localStorage.removeItem("cart");
+  loadCart();
+}
+
+loadCart();
+</script>
+</body>
+</html>

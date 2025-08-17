@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Favorites - Flower Shop</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff0f5;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: darkred;
+    }
+
+    .favorites {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .fav-item {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      width: 220px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .fav-item img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    .fav-item h2 {
+      margin: 10px 0 5px;
+      font-size: 20px;
+      color: purple;
+    }
+
+    .price {
+      font-size: 18px;
+      color: darkgreen;
+      margin: 10px 0;
+    }
+
+    button {
+      background: crimson;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: darkred;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+  <h1>❤️ My Favorite Flowers</h1>
+  <div class="favorites" id="favoritesContainer"></div>
+  <br>
+  <a href="index.html">← Back to Shop</a>
+
+  <script>
+    function loadFavorites() {
+      let container = document.getElementById("favoritesContainer");
+      container.innerHTML = "";
+
+      let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+      if (favorites.length === 0) {
+        container.innerHTML = "<p>No favorites yet 🌸</p>";
+        return;
+      }
+
+      favorites.forEach((flower, index) => {
+        let item = document.createElement("div");
+        item.className = "fav-item";
+
+        item.innerHTML = `
+          <img src="${flower.img}" alt="${flower.name}">
+          <h2>${flower.name}</h2>
+          <div class="price">${flower.price}</div>
+          <button onclick="removeFavorite(${index})">🗑️ Remove</button>
+        `;
+
+        container.appendChild(item);
+      });
+    }
+
+    function removeFavorite(index) {
+      let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+      favorites.splice(index, 1);
+      localStorage.setItem("favorites", JSON.stringify(favorites));
+      loadFavorites();
+    }
+
+    loadFavorites();
+  </script>
+</body>
+</html>

@@ -1,262 +1,260 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Flower Shop</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f9f9f9;
-            margin: 0;
-            padding: 20px;
-            transition: background-color 0.3s, color 0.3s;
-        }
+<meta charset="UTF-8">
+<title>Flower Shop</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #fff0f5;
+    color: #000;
+    transition: background 0.3s, color 0.3s;
+  }
 
-        h1 {
-            text-align: center;
-            padding: 15px;
-            background-color: purple;
-            color: white;
-            margin: 0 0 20px 0;
-            border-radius: 10px;
-            transition: background-color 0.3s, color 0.3s;
-        }
+  body.dark-mode {
+    background-color: #121212;
+    color: #eee;
+  }
 
-        /* Dark mode styles */
-        body.dark-mode {
-            background-color: #222;
-            color: #f1f1f1;
-        }
+  h1 { text-align:center; color: darkred; margin:0; }
+  .view-buttons {
+    text-align: center;
+    margin: 20px 0;
+  }
+  .view-buttons button {
+    padding: 10px 15px;
+    margin: 0 5px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: purple;
+    color: white;
+  }
+  .view-buttons button:hover { background-color: darkmagenta; }
+  .flowers { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 20px; }
+  .list .flowers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .flower {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background 0.3s, color 0.3s;
+  }
+  body.dark-mode .flower { background:#1c1c1c; color:#eee; }
+  .list .flower {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+  }
+  .flower img {
+    width: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  .list .flower img { width: 150px; margin-right: 15px; margin-bottom: 0; }
+  .flower h2 { color: purple; margin: 10px 0 5px; }
+  body.dark-mode .flower h2 { color: #ff8c8c; }
+  .price { color: darkgreen; font-size: 18px; margin: 5px 0; }
+  body.dark-mode .price { color: #90ee90; }
+  .flower button {
+    margin: 5px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .favorite-btn { background: crimson; color: white; }
+  .favorite-btn:hover { background: darkred; }
+  .cart-btn { background: green; color: white; }
+  .cart-btn:hover { background: darkgreen; }
+  a { display: inline-block; margin: 20px; text-decoration: none; color: blue; }
+  body.dark-mode a { color: #add8e6; }
 
-        body.dark-mode h1 {
-            background-color: #4b0082;
-            color: #fff;
-        }
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left:0; top:0;
+    width: 100%; height: 100%;
+    overflow:auto;
+    background-color: rgba(0,0,0,0.6);
+  }
+  .modal-content {
+    background:white;
+    margin:10% auto;
+    padding:20px;
+    border-radius:10px;
+    width:90%;
+    max-width:500px;
+    text-align:center;
+  }
+  body.dark-mode .modal-content { background:#2c2c2c; color:#eee; }
+  .close { color:red; float:right; font-size:28px; cursor:pointer; }
 
-        /* Search bar */
-        #searchBar {
-            display: block;
-            margin: 0 auto 20px auto;
-            padding: 10px;
-            width: 50%;
-            font-size: 18px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-        }
+  .header-banner {
+    width: 100%;
+    height: 133px;
+    color: white;
+    display: flex
+;
+    justify-content: center;
+    align-items: center;
+    font-size: 48px;
+    font-weight: bold;
+    text-shadow: 3px 3px #000;
+    border-bottom: 5px solid #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
 
-        body.dark-mode #searchBar {
-            background-color: #444;
-            color: #f1f1f1;
-            border: 1px solid #888;
-        }
-
-        /* 3 flowers per row */
-        .flower-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .flower-card {
-            display: block;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            padding: 15px;
-            transition: transform 0.2s, background-color 0.3s, color 0.3s;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        body.dark-mode .flower-card {
-            background-color: #333;
-            color: #f1f1f1;
-        }
-
-        .flower-card:hover {
-            transform: scale(1.05);
-        }
-
-        .flower-card img {
-            width: 100%;
-            height: 500px;
-            object-fit: cover;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        .flower-name {
-            font-size: 22px;
-            margin: 10px 0;
-        }
-
-        #toggleButton {
-            display: block;
-            margin: 0 auto 20px auto;
-            padding: 10px 20px;
-            font-size: 16px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            background-color: purple;
-            color: white;
-        }
-
-        #toggleButton:hover {
-            background-color: darkmagenta;
-        }
-    </style>
+</style>
 </head>
-
 <body>
-    <h1>Flower Shop</h1>
-
-    <!-- Dark/Light mode toggle -->
-    <button id="toggleButton">Dark Mode</button>
-
-    <!-- Search bar -->
-    <input type="text" id="searchBar" placeholder="Search for a flower...">
-
-    <div class="flower-grid" id="flowerGrid">
-        <a href="rose.html" class="flower-card">
-            <img src="images/530665.jpg" alt="Rose">
-            <div class="flower-name">Rose</div>
-        </a>
-
-        <a href="tulip.html" class="flower-card">
-            <img src="images/644cdb7cc2c6cc0509135a9e-sojiruspa-dark-pink-tulips-artificial.jpg" alt="Tulip">
-            <div class="flower-name">Tulip</div>
-        </a>
-
-        <a href="Sunflower.html" class="flower-card">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Sunflower_sky_backdrop.jpg" alt="Sunflower">
-            <div class="flower-name">Sunflower</div>
-        </a>
-
-        <a href="lily.html" class="flower-card">
-            <img src="images/lily.jpg" alt="Lily">
-            <div class="flower-name">Lily</div>
-        </a>
-
-        <a href="daisy.html" class="flower-card">
-            <img src="images/Shasta-daisies.webp" alt="Daisy">
-            <div class="flower-name">Daisy</div>
-        </a>
-
-        <a href="orchid.html" class="flower-card">
-            <img src="images/istockphoto-496540344-612x612.jpg" alt="Orchid">
-            <div class="flower-name">Orchid</div>
-        </a>
-
-        <a href="peony.html" class="flower-card">
-            <img src="images/paeonia-cytherea-peony-780x520.webp" alt="Peony">
-            <div class="flower-name">Peony</div>
-        </a>
-
-        <a href="marigold.html" class="flower-card">
-            <img src="images/Marigold_Sparky.webp" alt="Marigold">
-            <div class="flower-name">Marigold</div>
-        </a>
-
-        <a href="carnation.html" class="flower-card">
-            <img src="images/Pink_86120c73-65b8-4fb7-9517-cbe1f43e0f47.webp" alt="Carnation">
-            <div class="flower-name">Carnation</div>
-        </a>
-
-        <a href="pansy.html" class="flower-card">
-            <img src="images/Pansy-Blue-Seeds.jpg" alt="Pansy">
-            <div class="flower-name">Pansy</div>
-        </a>
-
-        <a href="Cherry blossom.html" class="flower-card">
-            <img src="images/UK_plant-finder-trees-flowering-cherries_header.jpg" alt="Cherry Blossom">
-            <div class="flower-name">Cherry Blossom</div>
-        </a>
-
-        <a href="lavender.html" class="flower-card">
-            <img src="images/lavandula-munstead-english-lavender-plant-547x536.jpg" alt="Lavender">
-            <div class="flower-name">Lavender</div>
-        </a>
-        <a href="magnolia.html" class="flower-card">
-            <img src="images/magnolia-flower-close-up-getty-0123.jpg" alt="Magnolia">
-            <div class="flower-name">Magnolia</div>
-        </a>
-
-        <a href="jasmin.html" class="flower-card">
-            <img src="images/shutterstock_1162644175.jpg" alt="Jasmine">
-            <div class="flower-name">Jasmine</div>
-        </a>
-
-        <a href="camelia.html" class="flower-card">
-            <img src="images/jg2xv_512.webp" alt="Camellia">
-            <div class="flower-name">Camellia</div>
-        </a>
-
-        <a href="hydrangea.html" class="flower-card">
-            <img src="images/s-l1200.jpg" alt="Hydrangea">
-            <div class="flower-name">Hydrangea</div>
-        </a>
-
-        <a href="gardenia.html" class="flower-card">
-            <img src="images/Veitchii-Gardenia-1.webp" alt="Gardenia">
-            <div class="flower-name">Gardenia</div>
-        </a>
-
-        <a href="bluebell.html" class="flower-card">
-            <img src="images/92161b4549636065d8cec8efea5d9c98.jpg" alt="Bluebell">
-            <div class="flower-name">Bluebell</div>
-        </a>
-
-        <a href="hibiscus.html" class="flower-card">
-            <img src="images/chinese-hibiscus-hibiscus-rosa-sinensis-has-four.jpeg" alt="Hibiscus">
-            <div class="flower-name">Hibiscus</div>
-        </a>
-
-        <a href="dahlia.html" class="flower-card">
-            <img src="images/dahlia-venti-red-and-white.jpg" alt="Dahlia">
-            <div class="flower-name">Dahlia</div>
-        </a>
-
-        <a href="Poppy.html" class="flower-card">
-            <img src="images/Poppy_red1a.webp" alt="Dahlia">
-            <div class="flower-name">Poppy</div>
-        </a>
-
-
+    <div class="header-banner">
+        <h1>🌸 Flower Shop 🌸</h1>
     </div>
 
-    <script>
-        const searchBar = document.getElementById('searchBar');
-        const flowers = document.querySelectorAll('.flower-card');
-        const toggleButton = document.getElementById('toggleButton');
 
-        // Search function
-        searchBar.addEventListener('input', function () {
-            const query = searchBar.value.toLowerCase();
-            let anyVisible = false;
-            flowers.forEach(flower => {
-                const name = flower.querySelector('.flower-name').textContent.toLowerCase();
-                if (name.includes(query)) {
-                    flower.style.display = 'block';
-                    anyVisible = true;
-                } else {
-                    flower.style.display = 'none';
-                }
-            });
-        });
 
-        // Dark/Light mode toggle
-        toggleButton.addEventListener('click', () => {
-            document.body.classList.toggle('dark-mode');
-            if (document.body.classList.contains('dark-mode')) {
-                toggleButton.textContent = "Light Mode";
-            } else {
-                toggleButton.textContent = "Dark Mode";
-            }
-        });
-    </script>
+<div class="view-buttons">
+  <button onclick="setView('grid')">Grid View</button>
+  <button onclick="setView('list')">List View</button>
+  <button onclick="toggleDarkMode()">🌓 Light/Dark Mode</button>
+  <a href="cart.html">🛒 Cart</a>
+  <a href="favorites.html">❤️ Favorites</a>
+</div>
+
+<div class="flowers" id="flowersContainer"></div>
+
+<!-- Modal -->
+<div id="flowerModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="modalName"></h2>
+    <img id="modalImg" src="" style="width:80%; border-radius:10px;">
+    <p id="modalDesc"></p>
+    <div class="price" id="modalPrice"></div>
+  </div>
+</div>
+
+<script>
+const flowers = [
+  {name:"Lavender", img:"images/lavandula-munstead-english-lavender-plant-547x536.jpg", price:60, desc:"Lavender is a fragrant purple flower famous for its calming scent. Used for perfumes, oils, and medicines."},
+  {name:"Carnation", img:"images/Pink_86120c73-65b8-4fb7-9517-cbe1f43e0f47.webp", price:50, desc:"Carnations are known for frilly petals and sweet fragrance. Pink symbolizes love, white purity, red admiration."},
+  {name:"Dahlia", img:"images/dahlia-venti-red-and-white.jpg", price:50, desc:"Dahlias are beautiful, colorful flowers loved for gardens and decoration."},
+  {name:"Orchid", img:"images/istockphoto-496540344-612x612.jpg", price:100, desc:"Orchids are exotic and delicate, used in perfumes, decorations, and houseplants. Symbolize love, beauty, strength."},
+  {name:"Sunflower", img:"https://upload.wikimedia.org/wikipedia/commons/4/40/Sunflower_sky_backdrop.jpg", price:60, desc:"Sunflowers have bright yellow petals, follow the sun, and symbolize happiness, loyalty, and longevity."},
+  {name:"Cherry Blossom", img:"images/UK_plant-finder-trees-flowering-cherries_header.jpg", price:120, desc:"Cherry blossoms bloom in spring, symbolizing renewal and the fleeting nature of life in Japan."},
+  {name:"Daisy", img:"images/Shasta-daisies.webp", price:30, desc:"Daisies are simple flowers with white petals and yellow centers, symbolizing innocence, purity, and new beginnings."},
+  {name:"Gardenia", img:"images/Veitchii-Gardenia-1.webp", price:70, desc:"Gardenia is fragrant, white, represents purity and sweetness, used in weddings and gardens."},
+  {name:"Hibiscus", img:"images/chinese-hibiscus-hibiscus-rosa-sinensis-has-four.jpeg", price:50, desc:"Hibiscus are beautiful flowers loved for their colors and fragrance."},
+  {name:"Hydrangea", img:"images/s-l1200.jpg", price:80, desc:"Hydrangeas are bushy plants with large, colorful flower clusters, symbolize heartfelt emotions."},
+  {name:"Poppy", img:"images/Poppy_red1a.webp", price:50, desc:"Poppies are classic flowers loved for their beauty and fragrance."},
+  {name:"Lily", img:"images/lily.jpg", price:70, desc:"Lilies have large trumpet-shaped blooms, symbolize purity, commitment, and renewal."},
+  {name:"Marigold", img:"images/Marigold_Sparky.webp", price:40, desc:"Marigolds are bright, cheerful flowers with orange or yellow petals, symbolize passion, creativity, and warmth."},
+  {name:"Pansy", img:"images/Pansy-Blue-Seeds.jpg", price:40, desc:"Pansies are colorful flowers with heart-shaped petals, symbolize thoughtfulness and remembrance."},
+  {name:"Peony", img:"images/paeonia-cytherea-peony-780x520.webp", price:80, desc:"Peonies are large, fragrant flowers with layers of soft petals, symbolize prosperity, romance, and honor."},
+  {name:"Rose", img:"images/530665.jpg", price:50, desc:"Roses are classic flowers loved for their beauty and fragrance. They symbolize love and friendship."},
+  {name:"Tulip", img:"images/644cdb7cc2c6cc0509135a9e-sojiruspa-dark-pink-tulips-artificial.jpg", price:40, desc:"Tulips come in almost every color, originally cultivated in Turkey and popularized in the Netherlands."},
+  {name:"Camellia", img:"images/jg2xv_512.webp", price:65, desc:"Camellia is elegant, comes in pink, red, and white, represents admiration and perfection."}
+];
+
+function renderFlowers(){
+  const container = document.getElementById("flowersContainer");
+  container.innerHTML = "";
+  let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  flowers.forEach((flower,index)=>{
+    const div = document.createElement("div");
+    div.className = "flower";
+    const isFav = favorites.some(f=>f.name===flower.name);
+    const inCart = cart.some(f=>f.name===flower.name);
+    div.innerHTML = `
+      <img src="${flower.img}" alt="${flower.name}" onclick="showModal(${index})">
+      <div>
+        <h2>${flower.name}</h2>
+        <div class="price">${flower.price} DH</div>
+        <button class="favorite-btn" data-index="${index}">${isFav?'🤍 Unfavorite':'❤️ Favorite'}</button>
+        <button class="cart-btn" data-index="${index}">${inCart?'In Cart 🛒':'🛒 Add to Cart'}</button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+
+  // Buttons
+  document.querySelectorAll(".favorite-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      toggleFavorite(btn.dataset.index, btn);
+    });
+  });
+  document.querySelectorAll(".cart-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      toggleCart(btn.dataset.index, btn);
+    });
+  });
+}
+
+// View modes
+function setView(view){ document.body.className = view==='list'?'list':''; }
+
+// Modal
+function showModal(index){
+  const modal = document.getElementById("flowerModal");
+  modal.style.display="block";
+  document.getElementById("modalName").innerText = flowers[index].name;
+  document.getElementById("modalImg").src = flowers[index].img;
+  document.getElementById("modalDesc").innerText = flowers[index].desc;
+  document.getElementById("modalPrice").innerText = flowers[index].price+" DH";
+}
+function closeModal(){ document.getElementById("flowerModal").style.display="none"; }
+
+// Favorites toggle
+function toggleFavorite(index, btn){
+  let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+  const flower = flowers[index];
+  const exists = favorites.find(f=>f.name===flower.name);
+  if(exists) favorites = favorites.filter(f=>f.name!==flower.name);
+  else favorites.push(flower);
+  localStorage.setItem("favorites", JSON.stringify(favorites));
+  btn.textContent = exists?'❤️ Favorite':'🤍 Unfavorite';
+}
+
+// Cart toggle
+function toggleCart(index, btn){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const flower = flowers[index];
+  const exists = cart.find(f=>f.name===flower.name);
+  if(exists) {
+    cart = cart.filter(f=>f.name!==flower.name);
+    btn.textContent='🛒 Add to Cart';
+  } else {
+    cart.push({...flower, qty:1});
+    btn.textContent='In Cart 🛒';
+  }
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+// Dark Mode
+function toggleDarkMode(){
+  document.body.classList.toggle("dark-mode");
+}
+
+renderFlowers();
+</script>
+
 </body>
-
 </html>
