@@ -19,13 +19,14 @@
   }
 
   h1 { text-align:center; color: darkred; margin:0; }
-  .view-buttons {
-    text-align: center;
-    margin: 20px 0;
+
+  /* ===== SETTINGS DROPDOWN ===== */
+  .dropdown {
+    position: relative;
+    display: inline-block;
   }
-  .view-buttons button {
+  .settings-btn {
     padding: 10px 15px;
-    margin: 0 5px;
     font-size: 16px;
     cursor: pointer;
     border: none;
@@ -33,13 +34,52 @@
     background-color: purple;
     color: white;
   }
-  .view-buttons button:hover { background-color: darkmagenta; }
-  .flowers { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 20px; }
-  .list .flowers {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  .settings-btn:hover { background-color: darkmagenta; }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 160px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    padding: 10px;
+    z-index: 1;
   }
+  .dropdown-content button {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    background-color: #f1f1f1;
+  }
+  .dropdown-content button:hover { background-color: #ddd; }
+
+  .dropdown:hover .dropdown-content { display: block; }
+
+  .view-buttons {
+    text-align: center;
+    margin: 20px 0;
+  }
+  .view-buttons a {
+    padding: 10px 15px;
+    margin: 0 5px;
+    font-size: 16px;
+    text-decoration: none;
+    background: purple;
+    color: white;
+    border-radius: 5px;
+  }
+  .view-buttons a:hover { background: darkmagenta; }
+
+  .flowers { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 20px; }
+  .list .flowers { display: flex; flex-direction: column; gap: 10px; }
+
   .flower {
     background: white;
     border-radius: 10px;
@@ -52,30 +92,16 @@
     transition: background 0.3s, color 0.3s;
   }
   body.dark-mode .flower { background:#1c1c1c; color:#eee; }
-  .list .flower {
-    flex-direction: row;
-    align-items: center;
-    text-align: left;
-  }
-  .flower img {
-    width: 100%;
-    border-radius: 10px;
-    cursor: pointer;
-    margin-bottom: 10px;
-  }
+  .list .flower { flex-direction: row; align-items: center; text-align: left; }
+
+  .flower img { width: 100%; border-radius: 10px; cursor: pointer; margin-bottom: 10px; }
   .list .flower img { width: 150px; margin-right: 15px; margin-bottom: 0; }
+
   .flower h2 { color: purple; margin: 10px 0 5px; }
   body.dark-mode .flower h2 { color: #ff8c8c; }
   .price { color: darkgreen; font-size: 18px; margin: 5px 0; }
   body.dark-mode .price { color: #90ee90; }
-  .flower button {
-    margin: 5px;
-    padding: 8px 12px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-  }
+  .flower button { margin: 5px; padding: 8px 12px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; }
   .favorite-btn { background: crimson; color: white; }
   .favorite-btn:hover { background: darkred; }
   .cart-btn { background: green; color: white; }
@@ -83,25 +109,8 @@
   a { display: inline-block; margin: 20px; text-decoration: none; color: blue; }
   body.dark-mode a { color: #add8e6; }
 
-  /* Modal */
-  .modal {
-    display: none;
-    position: fixed;
-    z-index: 999;
-    left:0; top:0;
-    width: 100%; height: 100%;
-    overflow:auto;
-    background-color: rgba(0,0,0,0.6);
-  }
-  .modal-content {
-    background:white;
-    margin:10% auto;
-    padding:20px;
-    border-radius:10px;
-    width:90%;
-    max-width:500px;
-    text-align:center;
-  }
+  .modal { display: none; position: fixed; z-index: 999; left:0; top:0; width: 100%; height: 100%; overflow:auto; background-color: rgba(0,0,0,0.6); }
+  .modal-content { background:white; margin:10% auto; padding:20px; border-radius:10px; width:90%; max-width:500px; text-align:center; }
   body.dark-mode .modal-content { background:#2c2c2c; color:#eee; }
   .close { color:red; float:right; font-size:28px; cursor:pointer; }
 
@@ -109,8 +118,7 @@
     width: 100%;
     height: 133px;
     color: white;
-    display: flex
-;
+    display: flex;
     justify-content: center;
     align-items: center;
     font-size: 48px;
@@ -118,6 +126,24 @@
     text-shadow: 3px 3px #000;
     border-bottom: 5px solid #fff;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  }
+  #searchBar {
+  padding: 8px 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin: 10px;
+  width: 1800px;
+}
+footer {
+    margin-top: 59px;
+    border-top: 4px solid white;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    width: 159%;
+    padding: 10px 0;
+    text-align: center;
+    box-sizing: border-box;
 }
 
 </style>
@@ -127,15 +153,22 @@
         <h1>🌸 Flower Shop 🌸</h1>
     </div>
 
-
-
 <div class="view-buttons">
-  <button onclick="setView('grid')">Grid View</button>
-  <button onclick="setView('list')">List View</button>
-  <button onclick="toggleDarkMode()">🌓 Light/Dark Mode</button>
+  <!-- NEW SETTINGS BUTTON -->
+  <div class="dropdown">
+    <button class="settings-btn">⚙ Settings</button>
+    <div class="dropdown-content">
+      <button onclick="setView('grid')">Grid View</button>
+      <button onclick="setView('list')">List View</button>
+      <button onclick="toggleDarkMode()">🌓 Light/Dark Mode</button>
+    </div>
+  </div>
+
   <a href="cart.html">🛒 Cart</a>
   <a href="favorites.html">❤️ Favorites</a>
 </div>
+<input type="text" id="searchBar" placeholder="🔍 Search flowers..." />
+
 
 <div class="flowers" id="flowersContainer"></div>
 
@@ -150,6 +183,11 @@
   </div>
 </div>
 
+<footer>
+      <p>Made by <a href="https://github.com/salmanotmani" target="_blank">Salman</a></p>
+      <p>© 2025 Salman's Website</p>
+      <p>My first Website</p>
+    </footer>
 <script>
 const flowers = [
   {name:"Lavender", img:"images/lavandula-munstead-english-lavender-plant-547x536.jpg", price:60, desc:"Lavender is a fragrant purple flower famous for its calming scent. Used for perfumes, oils, and medicines."},
@@ -254,6 +292,21 @@ function toggleDarkMode(){
 }
 
 renderFlowers();
+
+document.getElementById("searchBar").addEventListener("input", function() {
+  let filter = this.value.toLowerCase();
+  let flowers = document.querySelectorAll(".flower");
+
+  flowers.forEach(flower => {
+    let name = flower.querySelector("h2").textContent.toLowerCase();
+    if (name.includes(filter)) {
+      flower.style.display = "";
+    } else {
+      flower.style.display = "none";
+    }
+  });
+});
+
 </script>
 
 </body>
